@@ -1,0 +1,67 @@
+1
+00:00:00,000 --> 00:00:07,000
+Meet Amber. She runs a small coffee shop and repays every loan on time.
+
+2
+00:00:07,000 --> 00:00:14,000
+But she still can't get fair credit, because no bank has a record of her.
+
+3
+00:00:14,000 --> 00:00:20,000
+Lenders can't verify who she is or how reliable she's been.
+
+4
+00:00:20,000 --> 00:00:30,000
+TrustScore Lite fixes that.
+
+5
+00:00:30,000 --> 00:00:40,000
+Every borrower is verified with ME ID, so one person has one profile.
+
+6
+00:00:40,000 --> 00:00:50,000
+Every loan and repayment is recorded on ME Network.
+
+7
+00:00:50,000 --> 00:01:00,000
+That history becomes a transparent credit score any lender can trust.
+
+8
+00:01:00,000 --> 00:01:15,000
+Amber signs in with her ME ID and starts with a base score.
+
+9
+00:01:15,000 --> 00:01:45,000
+She requests a small loan in a few taps.
+
+10
+00:01:45,000 --> 00:02:05,000
+The lender sees her verified identity and score, with her permission.
+
+11
+00:02:05,000 --> 00:02:20,000
+The lender approves, and the loan agreement is written to the smart contract.
+
+12
+00:02:20,000 --> 00:02:30,000
+Here's the transaction on the ME Network explorer.
+
+13
+00:02:30,000 --> 00:02:50,000
+When Amber repays on time, her score rises and her borrowing limit grows.
+
+14
+00:02:50,000 --> 00:03:15,000
+Late payments count too, so the score stays honest.
+
+15
+00:03:15,000 --> 00:03:30,000
+The scoring formula is open, and every record is on-chain.
+
+16
+00:03:30,000 --> 00:03:45,000
+Amber controls who can see her score, and can revoke access anytime.
+
+17
+00:03:45,000 --> 00:04:00,000
+TrustScore Lite: a credit history that belongs to the borrower. Built on ME Network by [TEAM NAME].
