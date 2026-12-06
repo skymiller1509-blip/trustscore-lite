@@ -1,0 +1,122 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "QueryMsg",
+  "oneOf": [
+    {
+      "description": "A borrower's profile, if one exists.",
+      "type": "object",
+      "required": [
+        "get_profile"
+      ],
+      "properties": {
+        "get_profile": {
+          "type": "object",
+          "required": [
+            "address"
+          ],
+          "properties": {
+            "address": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "description": "A borrower's score. Only the borrower or a lender they granted consent to sees the number; anyone else gets consent_required. (Raw chain state is public, as with all CosmWasm data; this gate is what the demo and the README's consent promise run on.)",
+      "type": "object",
+      "required": [
+        "get_score"
+      ],
+      "properties": {
+        "get_score": {
+          "type": "object",
+          "required": [
+            "borrower",
+            "viewer"
+          ],
+          "properties": {
+            "borrower": {
+              "type": "string"
+            },
+            "viewer": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "description": "One loan by id.",
+      "type": "object",
+      "required": [
+        "get_loan"
+      ],
+      "properties": {
+        "get_loan": {
+          "type": "object",
+          "required": [
+            "loan_id"
+          ],
+          "properties": {
+            "loan_id": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0.0
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "description": "Loans, newest first. Filter by borrower when given.",
+      "type": "object",
+      "required": [
+        "list_loans"
+      ],
+      "properties": {
+        "list_loans": {
+          "type": "object",
+          "properties": {
+            "borrower": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "limit": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint32",
+              "minimum": 0.0
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "description": "All borrower addresses with profiles, in registration order.",
+      "type": "object",
+      "required": [
+        "list_borrowers"
+      ],
+      "properties": {
+        "list_borrowers": {
+          "type": "object",
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}
