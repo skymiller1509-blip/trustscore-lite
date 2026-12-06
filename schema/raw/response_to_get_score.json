@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ScoreResponse",
+  "type": "object",
+  "required": [
+    "borrower",
+    "consent_required"
+  ],
+  "properties": {
+    "borrower": {
+      "$ref": "#/definitions/Addr"
+    },
+    "consent_required": {
+      "type": "boolean"
+    },
+    "score": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/ScoreBreakdown"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "Addr": {
+      "description": "A human readable address.\n\nIn Cosmos, this is typically bech32 encoded. But for multi-chain smart contracts no assumptions should be made other than being UTF-8 encoded and of reasonable length.\n\nThis type represents a validated address. It can be created in the following ways 1. Use `Addr::unchecked(input)` 2. Use `let checked: Addr = deps.api.addr_validate(input)?` 3. Use `let checked: Addr = deps.api.addr_humanize(canonical_addr)?` 4. Deserialize from JSON. This must only be done from JSON that was validated before such as a contract's state. `Addr` must not be used in messages sent by the user because this would result in unvalidated instances.\n\nThis type is immutable. If you really need to mutate it (Really? Are you sure?), create a mutable copy using `let mut mutable = Addr::to_string()` and operate on that `String` instance.",
+      "type": "string"
+    },
+    "ScoreBreakdown": {
+      "description": "The score breakdown, so anyone can recompute the score from the borrower's on-chain history.",
+      "type": "object",
+      "required": [
+        "account_age_months",
+        "age_term",
+        "count_term",
+        "loan_count",
+        "on_time_streak",
+        "rate_term",
+        "repayment_rate_bps",
+        "score",
+        "streak_term"
+      ],
+      "properties": {
+        "account_age_months": {
+          "description": "Whole months since the profile was created.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "age_term": {
+          "description": "Term from age: min(age_months, 12) * 5.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "count_term": {
+          "description": "Term from loan count: min(count, 10) * 15.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "loan_count": {
+          "description": "All loans the borrower has taken (any status).",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "on_time_streak": {
+          "description": "Consecutive on-time repayments, newest first.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "rate_term": {
+          "description": "Term from repayment rate: 0..350.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "repayment_rate_bps": {
+          "description": "Repaid / closed loans as basis points (0..10000).",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "score": {
+          "description": "300 + rate_term + count_term + streak_term + age_term, capped at 850.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "streak_term": {
+          "description": "Term from streak: min(streak, 12) * 10.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
