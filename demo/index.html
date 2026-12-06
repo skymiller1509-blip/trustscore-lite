@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustScore Lite — MetaEarth HARBOR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #12233a;
+    --ink-soft: #3d5268;
+    --muted: #6b7f95;
+    --card: rgba(255, 255, 255, 0.78);
+    --card-solid: #ffffff;
+    --line: rgba(18, 35, 58, 0.09);
+    --emerald: #0ea47a;
+    --emerald-deep: #0a7d5c;
+    --teal: #0aa5c2;
+    --violet: #7c5cf0;
+    --amber: #d9930d;
+    --amber-soft: #fff6e0;
+    --green-soft: #e7f8ef;
+    --red: #d6336c;
+    --red-soft: #fdeef3;
+    --radius: 24px;
+    --shadow: 0 18px 45px rgba(18, 55, 90, 0.10), 0 2px 8px rgba(18, 55, 90, 0.06);
+    --shadow-sm: 0 6px 18px rgba(18, 55, 90, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', 'Nunito', system-ui, sans-serif;
+    margin: 0; padding: 0; line-height: 1.65; color: var(--ink);
+    background-color: #f4f8fb;
+    background-image:
+      radial-gradient(560px 380px at 8% -4%, rgba(16, 185, 129, 0.20), transparent 65%),
+      radial-gradient(620px 420px at 96% 6%, rgba(124, 92, 240, 0.16), transparent 65%),
+      radial-gradient(500px 380px at 88% 88%, rgba(10, 165, 194, 0.16), transparent 65%),
+      radial-gradient(420px 320px at 4% 78%, rgba(255, 214, 90, 0.18), transparent 65%);
+    background-attachment: fixed;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+
+  /* ---------- header / hero ---------- */
+  header { text-align: center; padding: 1rem 0 2rem; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: .45rem;
+    font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--emerald-deep); background: var(--green-soft);
+    border: 1px solid rgba(14, 164, 122, .25); border-radius: 999px; padding: .4rem .9rem;
+  }
+  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, .45); } 55% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); } }
+  h1 {
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif; font-weight: 700;
+    font-size: clamp(2.6rem, 7vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; margin: 1.1rem 0 .4rem;
+    background: linear-gradient(92deg, #0a7d5c 0%, #0aa5c2 48%, #7c5cf0 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .tagline { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: clamp(1.25rem, 3vw, 1.6rem); color: var(--ink); margin: 0 0 .6rem; }
+  .hero-sub { color: var(--ink-soft); max-width: 620px; margin: 0 auto; font-size: 1.02rem; }
+  .live {
+    display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.1rem;
+    background: #0ea47a; color: #fff; border-radius: 999px; padding: .5rem 1rem;
+    font-size: .86rem; font-weight: 700; letter-spacing: .02em;
+    box-shadow: 0 10px 24px rgba(14, 164, 122, .35);
+  }
+  .live .dot { width: 8px; height: 8px; border-radius: 50%; background: #a7f3d0; animation: pulse 2s ease-in-out infinite; }
+
+  /* ---------- cards ---------- */
+  .card {
+    background: var(--card); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.9); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 1.75rem 1.75rem 1.9rem; margin-top: 1.5rem;
+  }
+  .card > h2:first-child { margin-top: 0; }
+  h2 {
+    font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.45rem;
+    letter-spacing: -0.01em; margin: 0 0 .35rem; color: var(--ink);
+  }
+  .section-lead { color: var(--muted); margin: 0 0 1.1rem; font-size: .98rem; }
+  a { color: #0a7d5c; font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(10, 125, 92, .35); }
+  a:hover { color: #0a5c46; border-bottom-color: #0a5c46; }
+  code {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    background: rgba(18, 35, 58, .06); color: #0a5c46; border-radius: 7px;
+    padding: .12rem .42rem; font-size: .86em; word-break: break-all;
+  }
+
+  /* ---------- score hero ---------- */
+  .score-grid { display: grid; grid-template-columns: 240px 1fr; gap: 1.5rem; align-items: center; }
+  @media (max-width: 640px) { .score-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+  .gauge-wrap { position: relative; width: 220px; height: 220px; flex: none; }
+  .gauge-wrap svg { display: block; transform: rotate(-90deg); }
+  .gauge-track { stroke: rgba(18, 35, 58, .08); }
+  .gauge-fill { stroke: url(#gaugeGrad); stroke-linecap: round; transition: stroke-dashoffset 1.4s cubic-bezier(.22, 1, .36, 1); }
+  .gauge-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .gauge-center .num { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 3.4rem; line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
+  .gauge-center .of { font-size: .85rem; font-weight: 700; color: var(--muted); margin-top: .25rem; }
+  .gauge-center .verdict {
+    margin-top: .55rem; font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--emerald-deep); background: var(--green-soft); border-radius: 999px; padding: .28rem .7rem;
+  }
+  .breakdown { width: 100%; }
+  .bd-row { display: grid; grid-template-columns: 1fr auto; gap: .15rem .8rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+  .bd-row:last-child { border-bottom: 0; }
+  .bd-row .lbl { font-weight: 600; font-size: .95rem; }
+  .bd-row .lbl small { display: block; font-weight: 500; color: var(--muted); font-size: .82rem; }
+  .bd-row .val { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--emerald-deep); text-align: right; }
+  .bd-bar { grid-column: 1 / -1; height: 7px; border-radius: 999px; background: rgba(18, 35, 58, .08); overflow: hidden; }
+  .bd-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #10b981, #06b6d4); width: 0; transition: width 1.1s cubic-bezier(.22, 1, .36, 1); }
+  .bd-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: .7rem; padding-top: .8rem; border-top: 2px solid rgba(14, 164, 122, .25); }
+  .bd-total .t { font-weight: 800; letter-spacing: .02em; }
+  .bd-total .n { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.5rem; color: var(--emerald-deep); }
+  .journey { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  .journey .step {
+    font-size: .85rem; font-weight: 700; color: var(--ink-soft);
+    background: rgba(18, 35, 58, .05); border: 1px solid var(--line);
+    border-radius: 999px; padding: .35rem .8rem;
+  }
+  .journey .step b { color: var(--emerald-deep); }
+  .journey .arrow { align-self: center; color: var(--muted); font-weight: 700; }
+
+  /* ---------- profile ---------- */
+  .profile { display: flex; gap: 1.1rem; align-items: flex-start; flex-wrap: wrap; }
+  .avatar {
+    width: 64px; height: 64px; flex: none; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.9rem; color: #fff;
+    background: linear-gradient(135deg, #f59e0b, #ec4899 55%, #7c5cf0);
+    box-shadow: 0 8px 20px rgba(236, 72, 153, .35);
+  }
+  .profile h3 { font-family: 'Fredoka', sans-serif; margin: 0; font-size: 1.3rem; }
+  .profile .role { color: var(--muted); margin: .1rem 0 .5rem; }
+  .chip {
+    display: inline-flex; align-items: center; gap: .35rem; font-size: .83rem; font-weight: 700;
+    background: var(--green-soft); color: var(--emerald-deep);
+    border: 1px solid rgba(14, 164, 122, .25); border-radius: 999px; padding: .28rem .7rem; margin: 0 .3rem .3rem 0;
+  }
+  .chip.neutral { background: rgba(18, 35, 58, .05); color: var(--ink-soft); border-color: var(--line); }
+  .addr { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; word-break: break-all; }
+
+  /* ---------- flow stepper ---------- */
+  .flow { display: flex; flex-wrap: wrap; gap: .6rem; margin: .4rem 0 0; padding: 0; list-style: none; }
+  .flow li {
+    flex: 1 1 140px; background: rgba(255, 255, 255, .85); border: 1px solid var(--line);
+    border-radius: 16px; padding: .8rem .9rem; font-size: .9rem; font-weight: 600; color: var(--ink-soft);
+    box-shadow: var(--shadow-sm);
+  }
+  .flow li b { display: block; color: var(--ink); font-family: 'Fredoka', sans-serif; font-size: 1rem; margin-bottom: .15rem; }
+  .flow li .n {
+    display: inline-flex; width: 22px; height: 22px; border-radius: 50%; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #10b981, #06b6d4); color: #fff; font-size: .78rem; font-weight: 800; margin-bottom: .4rem;
+  }
+
+  /* ---------- tables ---------- */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; background: var(--card-solid); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--line); }
+  td, th { padding: .7rem .9rem; text-align: left; font-size: .94rem; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: 0; }
+  th { background: linear-gradient(90deg, rgba(14, 164, 122, .10), rgba(124, 92, 240, .10)); color: var(--ink); font-weight: 800; font-size: .82rem; letter-spacing: .05em; text-transform: uppercase; }
+  tr:nth-child(even) td { background: rgba(18, 35, 58, .025); }
+  .pill { display: inline-block; font-size: .82rem; font-weight: 800; border-radius: 999px; padding: .2rem .65rem; }
+  .pill.ok { background: var(--green-soft); color: var(--emerald-deep); }
+  .pill.no { background: var(--red-soft); color: var(--red); }
+  .ok { color: var(--emerald-deep); font-weight: 700; }
+  .no { color: var(--red); font-weight: 700; }
+
+  /* ---------- consent toggle ---------- */
+  .consent-box {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    background: linear-gradient(90deg, rgba(14, 164, 122, .09), rgba(10, 165, 194, .09));
+    border: 1px solid rgba(14, 164, 122, .25); border-radius: 18px; padding: 1rem 1.2rem; margin-top: 1.1rem;
+  }
+  .consent-box.revoked { background: linear-gradient(90deg, rgba(214, 51, 108, .08), rgba(124, 92, 240, .08)); border-color: rgba(214, 51, 108, .3); }
+  .consent-box .label { font-weight: 700; }
+  .consent-box .label small { display: block; font-weight: 500; color: var(--muted); font-size: .85rem; }
+  .switch {
+    position: relative; width: 58px; height: 32px; flex: none; border: 0; border-radius: 999px;
+    background: #10b981; cursor: pointer; transition: background .25s; padding: 0;
+  }
+  .switch::after {
+    content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%;
+    background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); transition: transform .25s;
+  }
+  .switch[aria-checked="false"] { background: #c3cedb; }
+  .switch[aria-checked="false"]::after { transform: translateX(26px); }
+  .switch:focus-visible { outline: 3px solid rgba(124, 92, 240, .5); outline-offset: 2px; }
+  .lender-preview { margin-top: 1rem; font-size: .95rem; }
+  .lender-preview .score-chip {
+    display: inline-block; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.25rem;
+    color: var(--emerald-deep); background: var(--green-soft); border-radius: 12px; padding: .2rem .8rem;
+  }
+  .lender-preview .denied { display: inline-block; font-weight: 700; color: var(--red); background: var(--red-soft); border-radius: 12px; padding: .2rem .8rem; }
+
+  /* ---------- code / terminal cards ---------- */
+  .code-card { background: #0e2238; border-radius: 18px; padding: 1.2rem 1.3rem; overflow-x: auto; box-shadow: var(--shadow-sm); }
+  .code-card pre { margin: 0; color: #a8f0cd; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .9rem; line-height: 1.7; white-space: pre; }
+  .code-card .cm { color: #7d9bbd; }
+  .code-card .hl { color: #7df9ff; }
+
+  /* ---------- deploy facts ---------- */
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  @media (max-width: 640px) { .facts { grid-template-columns: 1fr; } }
+  .fact { background: rgba(255, 255, 255, .85); border: 1px solid var(--line); border-radius: 16px; padding: .9rem 1rem; }
+  .fact .k { font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .3rem; }
+  .fact .v { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; word-break: break-all; color: var(--ink); }
+  .copy-btn {
+    margin-left: .4rem; font-family: 'Plus Jakarta Sans', sans-serif; font-size: .75rem; font-weight: 700;
+    background: rgba(14, 164, 122, .12); color: var(--emerald-deep); border: 1px solid rgba(14, 164, 122, .3);
+    border-radius: 999px; padding: .2rem .6rem; cursor: pointer; vertical-align: middle; white-space: nowrap;
+  }
+  .copy-btn:hover { background: rgba(14, 164, 122, .22); }
+  .btn {
+    display: inline-block; margin-top: 1rem; font-weight: 800; color: #fff;
+    background: linear-gradient(92deg, #0ea47a, #0aa5c2); border-radius: 999px; padding: .65rem 1.3rem;
+    box-shadow: 0 10px 22px rgba(10, 165, 194, .35); border: 0;
+  }
+  .btn:hover { color: #fff; border: 0; filter: brightness(1.06); }
+
+  /* ---------- honest limits ---------- */
+  .limits { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; }
+  @media (max-width: 760px) { .limits { grid-template-columns: 1fr; } }
+  .limit { background: var(--amber-soft); border: 1px solid rgba(217, 147, 13, .3); border-radius: 18px; padding: 1rem 1.1rem; font-size: .93rem; }
+  .limit b { display: block; margin-bottom: .25rem; color: #7a5200; }
+  .limit p { margin: 0; color: var(--ink-soft); }
+
+  footer { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 2.5rem; }
+  footer p { margin: .25rem 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .gauge-fill, .bd-bar i { transition: none; }
+    .eyebrow .dot, .live .dot { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow"><span class="dot"></span>Team Butterfly · MetaEarth Hackathon 2026 (HARBOR)</span>
+    <h1>TrustScore Lite</h1>
+    <p class="tagline">Credit owned by borrowers.</p>
+    <p class="hero-sub">On-chain Finance and Trading track. Meet Amber. She runs a small coffee shop and repays every informal loan on time — but no bank has a record of her. TrustScore Lite gives her a portable credit score from her on-chain repayment history, which any lender can check with her consent.</p>
+    <p><span class="live"><span class="dot"></span>LIVE ON TESTNET — contract deployed 6 Dec 2026, Amber's score verified on-chain</span></p>
+  </header>
+
+  <!-- Score -->
+  <section class="card" aria-label="Amber's score">
+    <div class="score-grid">
+      <div class="gauge-wrap" role="img" aria-label="Amber's TrustScore is 700 out of 850">
+        <svg width="220" height="220" viewBox="0 0 220 220" aria-hidden="true">
+          <defs>
+            <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#10b981" />
+              <stop offset="55%" stop-color="#06b6d4" />
+              <stop offset="100%" stop-color="#7c5cf0" />
+            </linearGradient>
+          </defs>
+          <circle class="gauge-track" cx="110" cy="110" r="84" fill="none" stroke-width="16" />
+          <circle class="gauge-fill" id="gaugeFill" cx="110" cy="110" r="84" fill="none" stroke-width="16" stroke-dasharray="527.8" stroke-dashoffset="527.8" />
+        </svg>
+        <div class="gauge-center">
+          <span class="num" id="scoreNum">0</span>
+          <span class="of">out of 850</span>
+          <span class="verdict">After two on-time loans</span>
+        </div>
+      </div>
+      <div class="breakdown">
+        <h2>Amber's score — how 700 is built</h2>
+        <p class="section-lead">Every part is open. Anyone can recompute it from the loans on-chain.</p>
+        <div class="bd-row"><span class="lbl">Base score<small>Every borrower starts here</small></span><span class="val">300</span><span class="bd-bar"><i data-w="100"></i></span></div>
+        <div class="bd-row"><span class="lbl">Repayment rate — 2 of 2 loans repaid (100%)<small>× 350</small></span><span class="val">+350</span><span class="bd-bar"><i data-w="100"></i></span></div>
+        <div class="bd-row"><span class="lbl">Loan count — 2 loans<small>× 15, up to 10 loans</small></span><span class="val">+30</span><span class="bd-bar"><i data-w="20"></i></span></div>
+        <div class="bd-row"><span class="lbl">On-time streak — 2 in a row<small>× 10, up to 12</small></span><span class="val">+20</span><span class="bd-bar"><i data-w="17"></i></span></div>
+        <div class="bd-row"><span class="lbl">Account age — 0 months<small>× 5, up to 12 months</small></span><span class="val">+0</span><span class="bd-bar"><i data-w="0"></i></span></div>
+        <div class="bd-total"><span class="t">TOTAL TRUSTSCORE</span><span class="n">700 / 850</span></div>
+        <div class="journey" aria-label="Score journey">
+          <span class="step">Before loan 1 · <b>300</b></span><span class="arrow">→</span>
+          <span class="step">After loan 1, repaid on time · <b>675</b></span><span class="arrow">→</span>
+          <span class="step">After loan 2 · <b>700</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Borrower profile -->
+  <section class="card">
+    <div class="profile">
+      <div class="avatar" aria-hidden="true">A</div>
+      <div>
+        <h3>Amber — borrower</h3>
+        <p class="role">Runs a small coffee shop · repays every informal loan on time</p>
+        <span class="chip">ME ID label: ME-AMBER-001</span>
+        <span class="chip neutral">Demo borrower on ME Network testnet</span>
+        <p style="margin:.6rem 0 0;"><span class="addr">me1x9tzpcpt662m2sakahxufelflftl80xrwdvn5t</span><button class="copy-btn" data-copy="me1x9tzpcpt662m2sakahxufelflftl80xrwdvn5t" type="button">Copy</button></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How a loan flows -->
+  <section class="card">
+    <h2>How a loan flows</h2>
+    <p class="section-lead">Amber's real flow on the live contract — register, consent, request, approve, repay, score grows.</p>
+    <ol class="flow">
+      <li><span class="n">1</span><b>Register</b>Amber signs up with her ME ID label.</li>
+      <li><span class="n">2</span><b>Grant consent</b>She lets her lender see her score.</li>
+      <li><span class="n">3</span><b>Request a loan</b>She asks for a small loan, 1 MEC.</li>
+      <li><span class="n">4</span><b>Lender approves</b>The lender checks her score and approves.</li>
+      <li><span class="n">5</span><b>Repay on time</b>She repays 1 MEC, in full and on time.</li>
+      <li><span class="n">6</span><b>Score grows</b>675 after loan 1, 700 after loan 2.</li>
+    </ol>
+  </section>
+
+  <!-- Loans -->
+  <section class="card">
+    <h2>Amber's loans — as recorded by the contract</h2>
+    <p class="section-lead">Each loan moved real test MEC on-chain: the lender's 1 MEC was disbursed to Amber on approval, and Amber's 1 MEC repayment went back to the lender. The contract holds no loan principal afterwards.</p>
+    <table>
+      <tr><th>#</th><th>Amount</th><th>Purpose</th><th>Status</th><th>On time?</th></tr>
+      <tr><td>0</td><td>1 MEC</td><td>Coffee shop stock</td><td><span class="pill ok">repaid</span></td><td class="ok">Yes</td></tr>
+      <tr><td>1</td><td>1 MEC</td><td>Coffee shop stock</td><td><span class="pill ok">repaid</span></td><td class="ok">Yes</td></tr>
+    </table>
+  </section>
+
+  <!-- Consent -->
+  <section class="card" id="consent">
+    <h2>Consent — Amber controls who sees her score</h2>
+    <p class="section-lead">Amber can grant and revoke a lender's access any time. The consent gate is enforced by the contract's <code>get_score</code> query. Try it:</p>
+    <table>
+      <tr><th>Viewer</th><th>Sees the score?</th></tr>
+      <tr><td>Amber herself</td><td class="ok">Yes</td></tr>
+      <tr><td>Her lender (consent granted)</td><td class="ok" id="lenderCell">Yes</td></tr>
+      <tr><td>A stranger (no consent)</td><td class="no">No — consent_required</td></tr>
+    </table>
+    <div class="consent-box" id="consentBox">
+      <div class="label">Lender access<small>Flip the switch to see what the lender sees.</small></div>
+      <button class="switch" id="consentSwitch" role="switch" aria-checked="true" aria-label="Lender consent" type="button"></button>
+    </div>
+    <p class="lender-preview" id="lenderPreview">What the lender sees: <span class="score-chip">Score: 700</span></p>
+  </section>
+
+  <!-- Formula -->
+  <section class="card">
+    <h2>The scoring formula</h2>
+    <p class="section-lead">Open and recomputable — the same formula the contract runs.</p>
+    <div class="code-card"><pre>score = 300
+      + repayment_rate * 350
+      + min(loan_count, 10) * 15
+      + min(on_time_streak, 12) * 10
+      + min(account_age_months, 12) * 5
+capped at 850</pre></div>
+  </section>
+
+  <!-- On-chain deploy -->
+  <section class="card">
+    <h2>On-chain deploy (testnet)</h2>
+    <p class="section-lead">Contract: CosmWasm (Rust), ME Network beta testnet, chain-id <code>mechain_400-1</code>.</p>
+    <div class="facts">
+      <div class="fact"><div class="k">Contract address</div><div class="v">me1hj27m9y5kgkruesgh4p7yt77xev2uxm2zsj3lxmyn3cs3zfe4aqs0a3s6c<button class="copy-btn" data-copy="me1hj27m9y5kgkruesgh4p7yt77xev2uxm2zsj3lxmyn3cs3zfe4aqs0a3s6c" type="button">Copy</button></div></div>
+      <div class="fact"><div class="k">Code ID</div><div class="v">71</div></div>
+      <div class="fact"><div class="k">Deployer / Amber</div><div class="v">me1x9tzpcpt662m2sakahxufelflftl80xrwdvn5t</div></div>
+      <div class="fact"><div class="k">Lender</div><div class="v">me1lagfwkekeq66j2x7tpn77zlgsqs2l8kqqa4j08</div></div>
+      <div class="fact"><div class="k">Store tx</div><div class="v">A5B5EFBC61F9A968E57667081059A81380C924746ACB1F60DAB715BF060D7010<button class="copy-btn" data-copy="A5B5EFBC61F9A968E57667081059A81380C924746ACB1F60DAB715BF060D7010" type="button">Copy</button></div></div>
+      <div class="fact"><div class="k">Explorer</div><div class="v"><a href="https://www.explorer-testnet.me">explorer-testnet.me</a></div></div>
+    </div>
+    <p>See <code>DEPLOYMENT.md</code> for every transaction and <code>demo-onchain.sh</code> for the exact commands.</p>
+    <a class="btn" href="https://www.explorer-testnet.me">Open the testnet explorer →</a>
+  </section>
+
+  <!-- Run it yourself -->
+  <section class="card">
+    <h2>Run it yourself</h2>
+    <div class="code-card"><pre><span class="cm"># 6 tests: full on-time flow, consent, validation,</span>
+<span class="cm"># default, cancel, formula edges</span>
+git clone &lt;repo-url&gt;
+cd trustscore-lite
+cargo test
+./demo.sh        <span class="cm"># reads the live contract: Amber's profile, score, loans</span></pre></div>
+  </section>
+
+  <!-- Honest limits -->
+  <section class="card">
+    <h2>Honest limits</h2>
+    <p class="section-lead">What this demo does not do — stated plainly.</p>
+    <div class="limits">
+      <div class="limit"><b>ME ID is a label, not a verification.</b><p>Amber's profile carries the ME ID label <code>ME-AMBER-001</code>, supplied by the borrower. The contract does not verify it. Real ME ID sign-in needs ME Open Platform registration (AppID + ME Pass authorization API) and is not wired into this demo.</p></div>
+      <div class="limit"><b>Consent is enforced by the query API.</b><p>Raw chain state is public, as with all CosmWasm data — a reader querying raw storage can recompute the score. The consent promise is what the contract's <code>get_score</code> query and this page run on.</p></div>
+      <div class="limit"><b>Test money only.</b><p>Loans are test MEC on the beta testnet, no real value. No interest is charged in v1; repayment equals principal.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Source: <a href="https://github.com/skymiller1509-blip/trustscore-lite">github.com/skymiller1509-blip/trustscore-lite</a> (repo to be created).</p>
+    <p>Docs: <a href="https://docs.mec.me/docs/development-guides/developer-guide/smart-contract-development">ME Smart Contract Development Guide</a>.</p>
+    <p>TrustScore Lite · Team Butterfly · MetaEarth HARBOR 2026</p>
+  </footer>
+
+</div>
+<script>
+(function () {
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Score gauge: 700 / 850, animated count-up + ring fill */
+  var SCORE = 700, MAX = 850, CIRC = 527.8;
+  var fill = document.getElementById('gaugeFill');
+  var num = document.getElementById('scoreNum');
+  var targetOffset = CIRC * (1 - SCORE / MAX);
+  function setGauge(v) {
+    fill.style.strokeDashoffset = (CIRC * (1 - v / MAX)).toFixed(1);
+    num.textContent = Math.round(v);
+  }
+  if (reduceMotion) {
+    setGauge(SCORE);
+  } else {
+    var start = null, DUR = 1400;
+    function tick(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / DUR, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      setGauge(SCORE * eased);
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  /* keep the final value exact even if animation frames are throttled */
+  setTimeout(function () { setGauge(SCORE); }, 1600);
+
+  /* Breakdown bars animate in */
+  var bars = document.querySelectorAll('.bd-bar i');
+  function fillBars() { bars.forEach(function (b) { b.style.width = b.getAttribute('data-w') + '%'; }); }
+  if (reduceMotion) { fillBars(); } else { setTimeout(fillBars, 250); }
+
+  /* Consent toggle: granted <-> revoked, updates the table row + preview */
+  var sw = document.getElementById('consentSwitch');
+  var box = document.getElementById('consentBox');
+  var cell = document.getElementById('lenderCell');
+  var preview = document.getElementById('lenderPreview');
+  function renderConsent(granted) {
+    sw.setAttribute('aria-checked', granted ? 'true' : 'false');
+    box.classList.toggle('revoked', !granted);
+    if (granted) {
+      cell.textContent = 'Yes';
+      cell.className = 'ok';
+      preview.innerHTML = 'What the lender sees: <span class="score-chip">Score: 700</span>';
+    } else {
+      cell.textContent = 'No — consent_required';
+      cell.className = 'no';
+      preview.innerHTML = 'What the lender sees: <span class="denied">consent_required</span>';
+    }
+  }
+  sw.addEventListener('click', function () {
+    renderConsent(sw.getAttribute('aria-checked') !== 'true');
+  });
+
+  /* Copy buttons */
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        setTimeout(function () { btn.textContent = old; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+      } else { fallbackCopy(text); done(); }
+      function fallbackCopy(t) {
+        var ta = document.createElement('textarea');
+        ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
