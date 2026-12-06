@@ -89,7 +89,7 @@ Open `demo/index.html` in a browser to see Amber's score, loans and consent demo
 
 All code was written during the hackathon, on 6 Dec 2026.
 
-Final commit: [HASH]
+Final commit: b956f20172644960696560995b2432b25142d8fb
 
 ## Honest limits
 
